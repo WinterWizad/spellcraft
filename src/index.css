@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Manrope:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Shared tokens. Battle and Forge each keep their own palette, scoped below,
+   because both artifacts used the same variable names for different values.
+--------------------------------------------------------------------------- */
+:root {
+  --safe-area-inset-top: 0px;
+
+  /* Battle (Dark Arcane + Forest) */
+  --surface: #0d0a1a;
+  --surface-2: #17122b;
+  --gold: #d4af37;
+  --gold-soft: #f2d67c;
+  --ink: #f5ecd0;
+  --grass: #3a7d2c;
+  --line: #3d2f16;
+
+  /* Forge (Dark Arcane crafting) */
+  --bg: #0d0a1a;
+  --accent: #8b5cf6;
+  --forge-gold: #d4af6a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0d0a1a;
+  color: #f5ecd0;
+  font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+canvas {
+  display: block;
+}
+
+/* ------------------------------- Screen shell ---------------------------- */
+.screen-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, #14102a, #0d0a1a);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.32);
+}
+
+.screen-nav__mark {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.screen-nav__tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.screen-tab {
+  appearance: none;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: rgba(36, 27, 16, 0.6);
+  color: #e9dcc0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.screen-tab:hover {
+  background: rgba(58, 42, 20, 0.85);
+}
+
+.screen-tab[aria-pressed="true"] {
+  background: linear-gradient(180deg, #8a6416, #5b3a12);
+  border-color: var(--gold);
+  color: #fff8e2;
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
+}
+
+.screen-tab:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------- Battle -------------------------------- */
+.battle-scope {
+  --surface: #0d0a1a;
+  --surface-2: #17122b;
+  --gold: #d4af37;
+  --gold-soft: #f2d67c;
+  --ink: #f5ecd0;
+  --muted: #b9ad8f;
+  --line: #3d2f16;
+}
+
+.battle-scope .font-arcane {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0.04em;
+}
+
+.battle-scope .gold-text {
+  color: var(--gold-soft);
+}
+
+.battle-scope .panel {
+  background: linear-gradient(180deg, #17122b, #0d0a1a);
+  border: 1px solid #4b3a16;
+}
+
+.battle-scope .bar-track {
+  background: #241b10;
+  border: 1px solid #4b3a16;
+  overflow: hidden;
+}
+
+.battle-scope .spell-btn {
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.battle-scope .spell-btn:hover {
+  transform: translateY(-2px);
+}
+
+.battle-scope canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #3a7d2c;
+  touch-action: none;
+}
+
+/* ---------------------------------- Forge --------------------------------- */
+.forge-scope {
+  --bg: #0d0a1a;
+  --surface: #1a1330;
+  --surface2: #221a42;
+  --line: #d4af6a;
+  --text: #f5efff;
+  --muted: #a99bc9;
+  --accent: #8b5cf6;
+  --gold: #d4af6a;
+  --fire: #ff6b35;
+  color: var(--text);
+}
+
+.forge-scope .font-display {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.forge-scope .panel {
+  background: linear-gradient(180deg, #1d1536, #150f2a);
+  border: 1px solid rgba(212, 175, 106, 0.55);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), inset 0 0 32px rgba(139, 92, 246, 0.08);
+}
+
+.forge-scope .icon-btn {
+  border: 1px solid rgba(212, 175, 106, 0.45);
+  background: #241a3d;
+  color: #fff;
+  border-radius: 12px;
+  width: 46px;
+  height: 46px;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.15s;
+  flex: none;
+}
+
+.forge-scope .icon-btn:hover {
+  filter: brightness(1.25);
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px rgba(212, 175, 106, 0.35);
+}
+
+.forge-scope .icon-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.forge-scope .icon-btn.on {
+  background: #5b3a12;
+  border-color: #d4af6a;
+  box-shadow: 0 0 18px rgba(212, 175, 106, 0.55);
+}
+
+.forge-scope .icon-btn.danger {
+  background: #4a1616;
+  border-color: #ef4444;
+}
+
+.forge-scope .icon-btn.gold {
+  background: linear-gradient(180deg, #8a6416, #5b3a12);
+  border-color: #d4af6a;
+}
+
+.forge-scope .icon-btn.cast {
+  width: 62px;
+  height: 62px;
+  font-size: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe9a8, #d4af6a 55%, #7a5a12);
+  color: #1a1000;
+  border: 2px solid #ffe9a8;
+  box-shadow: 0 0 28px rgba(212, 175, 106, 0.65);
+}
+
+.forge-scope .icon-btn.cast:hover {
+  transform: scale(1.05);
+}
+
+.forge-scope .el-btn {
+  border: 1px solid rgba(212, 175, 106, 0.28);
+  background: #1a1330;
+  color: #fff;
+  border-radius: 13px;
+  width: 46px;
+  height: 46px;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.15s;
+  flex: none;
+}
+
+.forge-scope .el-btn:hover {
+  transform: scale(1.08);
+}
+
+.forge-scope .el-btn.on {
+  border-color: #d4af6a;
+  box-shadow: 0 0 0 2px #d4af6a, 0 0 20px rgba(212, 175, 106, 0.65);
+  background: #2d2148;
+}
+
+.forge-scope .statbar {
+  height: 5px;
+  background: #2a1e47;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.forge-scope .statbar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8b5cf6, #d4af6a);
+}
+
+.forge-scope input[type="range"] {
+  accent-color: #d4af6a;
+  width: 100%;
+}
+
+.forge-scope canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  background: #0d0a1a;
+  cursor: crosshair;
+}
+
+.forge-scope .timeline-mark {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 15px;
+  line-height: 1;
+  text-shadow: 0 0 8px #000;
+  pointer-events: none;
+}

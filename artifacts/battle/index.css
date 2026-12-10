@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: #0d0a1a;
+  --surface-2: #17122b;
+  --gold: #d4af37;
+  --gold-soft: #f2d67c;
+  --ink: #f5ecd0;
+  --muted: #b9ad8f;
+  --grass: #3a7d2c;
+  --line: #3d2f16;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #0a0716;
+    --surface-2: #17122b;
+    --ink: #f5ecd0;
+    --muted: #c3b78f;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--surface); color: var(--ink); }
+body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.font-arcane { font-family: Georgia, "Times New Roman", serif; letter-spacing: .04em; }
+.gold-text { color: var(--gold-soft); }
+.panel { background: linear-gradient(180deg, #17122b, #0d0a1a); border: 1px solid #4b3a16; }
+.bar-track { background: #241b10; border: 1px solid #4b3a16; overflow: hidden; }
+.spell-btn { transition: transform .12s ease, border-color .12s ease, background .12s ease; }
+.spell-btn:hover { transform: translateY(-2px); }
+.spell-btn:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+canvas { display: block; width: 100%; height: auto; background: #3a7d2c; touch-action: none; }
