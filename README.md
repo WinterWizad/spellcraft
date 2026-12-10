@@ -2,6 +2,14 @@
 
 A 2D browser game: **design a spell's behaviour in the Forge, then fight with it in the forest arena — with the key you saved it to.**
 
+[![verify](https://github.com/WinterWizad/spellcraft/actions/workflows/verify.yml/badge.svg)](https://github.com/WinterWizad/spellcraft/actions/workflows/verify.yml)
+[![deploy](https://github.com/WinterWizad/spellcraft/actions/workflows/deploy.yml/badge.svg)](https://github.com/WinterWizad/spellcraft/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**[Play it in the browser](https://winterwizad.github.io/spellcraft/)** - no install, no backend.
+
+![Gameplay: the wizard fighting a wave in the forest arena](docs/screenshots/03-gameplay.gif)
+
 | Screen | What it is | Lives at |
 |---|---|---|
 | Battle (main build) | Playable forest arena, 10 spell slots, waves, synthesized sound, local leaderboard | `src/battle/` |
@@ -9,8 +17,6 @@ A 2D browser game: **design a spell's behaviour in the Forge, then fight with it
 | Shared | Spell contract, stat formula, path sampling, `localStorage` persistence | `src/shared/` |
 
 The untouched original artifacts are archived in `artifacts/battle/` and `artifacts/craft/` (including their `.clippy` manifests). The product/technical docs stay in the repo root.
-
-![Battle arena](docs/screenshots/01-battle.png)
 
 ![Forge editor](docs/screenshots/02-forge.png)
 
@@ -20,11 +26,14 @@ The untouched original artifacts are archived in `artifacts/battle/` and `artifa
 npm install
 npm run dev      # http://localhost:5173
 npm run typecheck
+npm test         # vitest: stat formula + saved-spell storage
 npm run build    # typecheck + production build into dist/
 npm run preview  # serve the production build
 ```
 
 Requires Node 18+. No backend, no external assets: all art is canvas-drawn and all sound is synthesized with the Web Audio API.
+
+`npm run build:pages` builds with the `/spellcraft/` base path used by the GitHub Pages deployment in `.github/workflows/deploy.yml`.
 
 ## Structure
 
